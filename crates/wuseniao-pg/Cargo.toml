@@ -1,0 +1,27 @@
+[package]
+name = "wuseniao"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Taiwan Barbet (wuseniao) — PostgreSQL 19 pure-Rust commercial pricing, IFRS 15 / ASC 606 revenue recognition, and SaaS unit economics extension"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[[bin]]
+name = "pgrx_embed_wuseniao"
+path = "./src/bin/pgrx_embed.rs"
+
+[features]
+default = ["pg19"]
+pg19 = ["pgrx/pg19", "pgrx-tests/pg19"]
+pg_test = []
+
+[dependencies]
+wuseniao-core = { path = "../wuseniao-core" }
+pgrx = "=0.19.5"
+serde = "1"
+serde_json = "1"
+
+[dev-dependencies]
+pgrx-tests = "=0.19.5"

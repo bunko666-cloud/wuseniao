@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+
+jobs:
+  test-core-and-cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Test wuseniao-core and wuseniao-cli
+        env:
+          RUSTFLAGS: "-D warnings"
+        run: cargo test -p wuseniao-core -p wuseniao-cli
+      - name: Build release CLI and smoke test
+        env:
+          RUSTFLAGS: "-D warnings"
+        run: |
+          cargo build --release -p wuseniao-cli
+          ./target/release/wuseniao version
+          ./target/release/wuseniao tier-price --quantity 150 --tiers-json '[{"min_qty":1,"max_qty":100,"unit_price_cents":1000},{"min_qty":101,"max_qty":null,"unit_price_cents":800}]' --mode graduated
+          ./target/release/wuseniao ssp-allocate --transaction-price-cents 100000 --obligations-json '[{"id":"LIC","ssp_cents":90000},{"id":"SUP","ssp_cents":30000}]'
+          ./target/release/wuseniao nrr-grr --beginning-mrr-cents 1000000 --expansion-mrr-cents 180000 --contraction-mrr-cents 30000 --churn-mrr-cents 50000

@@ -1,0 +1,22 @@
+=== 1. PG 19 ATTRIBUTES & SQLSTATE 22023 ===
+psql:tests/pg19_verify.sql:23: NOTICE:  ATTRIBUTES_OK: 15/15 IMMUTABLE + PARALLEL SAFE + STRICT
+DO
+psql:tests/pg19_verify.sql:51: NOTICE:  SQLSTATE_22023_OK: 8/8
+DO
+=== 2. PG 19 vs CLI PARITY (15/15) ===
+PARITY_OK [ 1/15] wsn_tier_price
+PARITY_OK [ 2/15] wsn_bundle_allocate
+PARITY_OK [ 3/15] wsn_promo_resolve
+PARITY_OK [ 4/15] wsn_ifrs15_assess
+PARITY_OK [ 5/15] wsn_ssp_allocate
+PARITY_OK [ 6/15] wsn_rev_schedule
+PARITY_OK [ 7/15] wsn_contract_balance
+PARITY_OK [ 8/15] wsn_var_consideration
+PARITY_OK [ 9/15] wsn_rebate_trueup
+PARITY_OK [10/15] wsn_rev_cutoff
+PARITY_OK [11/15] wsn_mrr_waterfall
+PARITY_OK [12/15] wsn_nrr_grr
+PARITY_OK [13/15] wsn_customer_ltv
+PARITY_OK [14/15] wsn_cac_payback
+PARITY_OK [15/15] wsn_cohort_retention
+ALL_PARITY_OK: 15/15

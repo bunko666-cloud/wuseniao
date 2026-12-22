@@ -1,0 +1,101 @@
+{
+    "wuseniao_31_ifrs15": {
+        "grr_pct": 93.5294,
+        "nrr_pct": 112.9412,
+        "ending_ar_cents": 2268750,
+        "ssp_discount_bps": 2438,
+        "sup_allocated_cents": 907500,
+        "impl_allocated_cents": 1361250,
+        "saas_allocated_cents": 6806250,
+        "q1_recognized_rev_cents": 3289689,
+        "closing_contract_liability_cents": 5785311
+    },
+    "shuita_19_ias21_twd": {
+        "accounts": [
+            {
+                "code": "4100-REV",
+                "name": "",
+                "category": "revenue",
+                "rate_type": "average",
+                "applied_rate": 32.1,
+                "group_amount": 1055990.17,
+                "local_amount": 32896.89
+            },
+            {
+                "code": "2200-DEFERRED",
+                "name": "",
+                "category": "liability",
+                "rate_type": "closing",
+                "applied_rate": 32.45,
+                "group_amount": 1877333.42,
+                "local_amount": 57853.11
+            },
+            {
+                "code": "1120-AR-NET",
+                "name": "",
+                "category": "asset",
+                "rate_type": "closing",
+                "applied_rate": 32.45,
+                "group_amount": 720086.27,
+                "local_amount": 22190.64
+            }
+        ],
+        "cta_plug": -2213237.32,
+        "group_totals": {
+            "assets": 720086.27,
+            "equity": 0.0,
+            "revenue": 1055990.17,
+            "expenses": 0.0,
+            "net_income": 1055990.17,
+            "liabilities": 1877333.42
+        },
+        "local_totals": {
+            "assets": 22190.64,
+            "equity": 0.0,
+            "revenue": 32896.89,
+            "expenses": 0.0,
+            "net_income": 32896.89,
+            "liabilities": 57853.11
+        },
+        "group_balance_diff": 0.0,
+        "local_balance_diff": -68559.36
+    },
+    "wuseniao_31_pricing": {
+        "promo_strategy": "best_non_stackable",
+        "net_quote_cents": 2231250,
+        "gross_quote_cents": 2625000,
+        "constrained_var_bonus_cents": 150000,
+        "annual_transaction_price_cents": 9075000
+    },
+    "huanghoudiao_18_pvm_usd": {
+        "residual": 0.0,
+        "base_revenue": 38500.0,
+        "actual_revenue": 32896.89,
+        "price_variance": -9550.7368,
+        "total_variance": -5603.11,
+        "volume_variance": 5250.0,
+        "interaction_variance": -1302.3732
+    },
+    "lanfuxian_28_ar_ecl_usd": {
+        "buckets": [
+            {
+                "ecl": 190.575,
+                "amount": 15881.25,
+                "bucket": "0-30d",
+                "loss_rate": 0.012,
+                "share_of_ecl_pct": 38.3562
+            },
+            {
+                "ecl": 306.2813,
+                "amount": 6806.25,
+                "bucket": "31-60d",
+                "loss_rate": 0.045,
+                "share_of_ecl_pct": 61.6438
+            }
+        ],
+        "total_ar": 22687.5,
+        "total_ecl": 496.8563,
+        "bucket_count": 2,
+        "weighted_coverage_pct": 2.19
+    }
+}
